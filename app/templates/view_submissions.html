@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <h2>Submissions for {{ assignment.title }}</h2>
+  <ul class="list-group">
+    {% for s in submissions %}
+      <li class="list-group-item">
+        Student: {{ s.student.username }} — submitted: {{ s.submitted_at.strftime("%Y-%m-%d %H:%M") }}<br>
+        {% if s.content %}Text: {{ s.content }}<br>{% endif %}
+        {% if s.filename %}File: <a href="{{ url_for('main.uploaded_file', filename=s.filename) }}">Download</a>{% endif %}
+      </li>
+    {% else %}
+      <li class="list-group-item">No submissions yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,7 @@
+
+instance/portal.db
+uploads/
+__pycache__/
+.env
+*.pyc
+*.pyo

@@ -1,0 +1,4 @@
+
+body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; color: #222; }
+.container { background: #fff; padding: 20px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.form input, .form select, .form textarea, button { margin: 8px 0; padding: 8px; width: 100%; max-width: 700px; }

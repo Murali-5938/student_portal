@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard</h2>
+
+  <section class="mb-4">
+    <h4>Announcements & Materials</h4>
+    <ul class="list-group">
+      {% for m in materials %}
+        <li class="list-group-item">
+          <strong>{{ m.title }}</strong> — uploaded by {{ m.uploader.username }} on {{ m.uploaded_at.strftime("%Y-%m-%d %H:%M") }}
+          <a class="btn btn-sm btn-outline-primary float-end" href="{{ url_for('main.uploaded_file', filename=m.filename) }}">Download</a>
+        </li>
+      {% else %}
+        <li class="list-group-item">No materials yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="mb-4">
+    <h4>Assignments</h4>
+    <ul class="list-group">
+      {% for a in assignments %}
+        <li class="list-group-item">
+          <b>{{ a.title }}</b> (Deadline: {{ a.deadline.strftime("%Y-%m-%d %H:%M") }})<br>
+          {{ a.description }}<br>
+          {% if current_user.role == 'student' %}
+            <a class="btn btn-sm btn-success mt-2" href="{{ url_for('main.submit_assignment', assignment_id=a.id) }}">Submit</a>
+          {% else %}
+            <a class="btn btn-sm btn-secondary mt-2" href="{{ url_for('main.view_submissions', assignment_id=a.id) }}">View Submissions</a>
+          {% endif %}
+        </li>
+      {% else %}
+        <li class="list-group-item">No assignments posted yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if current_user.role == 'student' %}
+  <section>
+    <h4>Pending Assignments</h4>
+    <ul>
+      {% for p in pending %}
+        <li>{{ p.title }} — deadline: {{ p.deadline.strftime("%Y-%m-%d %H:%M") }} -
+          <a href="{{ url_for('main.submit_assignment', assignment_id=p.id) }}">Submit</a></li>
+      {% else %}
+        <li>No pending assignments. Great job!</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endblock %}

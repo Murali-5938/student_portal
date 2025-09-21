@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <h2>Assignments</h2>
+
+  {% if current_user.role == 'faculty' %}
+    <div class="card p-3 mb-3">
+      <form method="post" class="form">
+        <label>Title</label>
+        <input name="title" class="form-control" required>
+        <label class="mt-2">Description</label>
+        <textarea name="description" class="form-control" required></textarea>
+        <label class="mt-2">Deadline (YYYY-MM-DDTHH:MM)</label>
+        <input type="datetime-local" name="deadline" class="form-control" required>
+        <button class="btn btn-primary mt-3" type="submit">Post Assignment</button>
+      </form>
+    </div>
+  {% endif %}
+
+  <ul class="list-group">
+    {% for a in assignments %}
+      <li class="list-group-item"><b>{{ a.title }}</b> — {{ a.description }} — deadline: {{ a.deadline.strftime("%Y-%m-%d %H:%M") }}</li>
+    {% else %}
+      <li class="list-group-item">No assignments.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
